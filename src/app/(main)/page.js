@@ -27,6 +27,7 @@ export default async function Home() {
   return (
     <main>
       <HeroCarousel/>
+      <StatsBar/>
     </main>
   );
 }

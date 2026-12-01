@@ -17,10 +17,10 @@ import {
 } from "react-icons/fa";
 
 const stats = [
-  { value: 100, label: "শিক্ষার্থী", icon: FaUserGraduate },
-  { value: 10, label: "দেশ", icon: FaGlobe },
-  { value: 5, label: "শিক্ষক", icon: FaChalkboardTeacher },
-  { value: 20, label: "কোর্স", icon: FaBookOpen },
+  { value: 200, label: "শিক্ষার্থী", icon: FaUserGraduate },
+  { value: 12, label: "দেশ", icon: FaGlobe },
+  { value: 35, label: "শিক্ষক", icon: FaChalkboardTeacher },
+  { value: 10, label: "কোর্স", icon: FaBookOpen },
 ];
 
 function CountUp({ to, duration = 2 }) {
@@ -53,7 +53,7 @@ export default function StatsBar() {
             return (
               <div
                 key={stat.label}
-                className="flex flex-col items-center text-center gap-3 rounded-2xl bg-secondary/20 p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
+                className="flex flex-col items-center text-center gap-3 rounded-2xl bg-secondary/10 p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center">
                   <Icon className="w-6 h-6 text-primary" />
