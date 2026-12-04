@@ -54,7 +54,7 @@ const NavBar = () => {
   const isActive = (href) => pathname === href;
 
   return (
-    <nav className="w-full fixed top-0 left-0 px-5 lg:px-8 py-0 flex justify-around items-center z-40 border-b border-border/50 bg-background/80 backdrop-blur-md shadow-sm transition-colors duration-300">
+    <nav className="w-full fixed top-0 left-0 px-5 lg:px-8 py-0 flex justify-between md:justify-around items-center z-40 border-b border-border/50 bg-background/80 backdrop-blur-md shadow-sm transition-colors duration-300">
       
       {/* Mobile Menu Icon */}
       <div className="md:hidden">
@@ -131,7 +131,7 @@ const NavBar = () => {
       </ul>
 
       {/* Logo */}
-      <div className="text-center md:text-left">
+      <div className="text-center md:text-left mb-1.5">
         <Link href="/" className="inline-block">
           <Image
             src="/images/logoes.png" // আপনার লোগোর সঠিক পাথ দিন

@@ -2,8 +2,8 @@
 import HeroCarousel from "@/components/home/HeroCarousel";
 import StatsBar from "@/components/home/StatsBar";
 import FeaturedCourses from "@/components/home/FeaturedCourses";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
-import FeaturedTeachers from "@/components/home/FeaturedTeachers";
+
+
 import DailyContentCarousel from "@/components/home/DailyContentCarousel";
 import Testimonials from "@/components/home/Testimonials";
 
@@ -14,6 +14,8 @@ import { getAllResults } from "@/lib/api/results";
 import FAQ from "@/components/home/FAQ";
 import FeaturedBlogs from "@/components/home/FeaturedBlogs";
 import { getAllBlogs } from "@/lib/api/blogs";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
+import FeaturedTeachers from "@/components/home/FeaturedTeachers";
 
 export default async function Home() {
   // const [courses, teachers, contents, results, blogs] = await Promise.all([
@@ -28,6 +30,9 @@ export default async function Home() {
     <main>
       <HeroCarousel/>
       <StatsBar/>
+      <FeaturedCourses/>
+      <WhyChooseUs/>
+      <FeaturedTeachers/>
     </main>
   );
 }

@@ -6,26 +6,30 @@ import {
   FaChalkboardTeacher,
   FaLaptopHouse,
   FaUserGraduate,
+  FaClock,
+  FaHandHoldingUsd,
 } from "react-icons/fa";
 
 const features = [
   {
     icon: FaChalkboardTeacher,
     title: "অভিজ্ঞ শিক্ষক",
-    description:
-      "দেশ-বিদেশের অভিজ্ঞ ও দক্ষ শিক্ষকরা ক্লাস পরিচালনা করবেন।",
+    description: "আল-আজহার ও দেশের স্বনামধন্য মাদ্রাসার অভিজ্ঞ ও দক্ষ শিক্ষকরা ক্লাস পরিচালনা করবেন।",
   },
   {
     icon: FaLaptopHouse,
     title: "ঘরে বসে শিখুন",
-    description:
-      "যেখানেই থাকুন, যেকোনো সময়ে অনলাইনে শিখতে পারবেন।",
+    description: "প্রবাসে থেকেও যেকোনো সময়ে, যেকোনো জায়গা থেকে অনলাইনে শিখতে পারবেন।",
   },
   {
     icon: FaUserGraduate,
-    title: "এক-এক করে শেখানো",
-    description:
-      "প্রতিটা শিক্ষার্থীকে আলাদা করে দেখানো হয় — নিজের গতিতে শেখা।",
+    title: "১-অন-১ লাইভ ক্লাস",
+    description: "প্রতিটি শিক্ষার্থীকে আলাদা করে দেখানো হয়, যাতে সে নিজের গতিতে শিখতে পারে।",
+  },
+  {
+    icon: FaClock,
+    title: "ফ্লেক্সিবল টাইমিং",
+    description: "আপনার ব্যস্ততা এবং টাইমজোন অনুযায়ী ক্লাসের সময় নির্ধারণ করার সুযোগ।",
   },
 ];
 
@@ -48,8 +52,13 @@ const item = {
 
 export default function WhyChooseUs() {
   return (
-    <section className="w-full bg-surface py-16 md:py-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="w-full bg-surface py-16 md:py-20 relative overflow-hidden">
+      
+      {/* Background decoration (Optional) */}
+      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-secondary/5 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
         {/* Header */}
         <motion.div
@@ -67,13 +76,13 @@ export default function WhyChooseUs() {
           </p>
         </motion.div>
 
-        {/* Feature cards */}
+        {/* Feature cards grid (4 columns on desktop) */}
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {features.map((feature) => {
             const Icon = feature.icon;
@@ -81,13 +90,14 @@ export default function WhyChooseUs() {
               <motion.div
                 key={feature.title}
                 variants={item}
-                className="flex flex-col items-center text-center gap-4 rounded-2xl bg-background border border-border p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-lg"
+                className="group flex flex-col items-center text-center gap-4 rounded-2xl bg-background border border-border p-6 md:p-8 transition-all duration-300 hover:-translate-y-2 hover:border-secondary/50 hover:shadow-xl"
               >
-                <div className="w-16 h-16 rounded-full bg-secondary/15 flex items-center justify-center">
-                  <Icon className="w-7 h-7 text-secondary" />
+                {/* Icon Circle with hover effect */}
+                <div className="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center transition-all duration-300 group-hover:bg-secondary group-hover:rotate-6">
+                  <Icon className="w-7 h-7 text-secondary group-hover:text-white transition-colors duration-300" />
                 </div>
 
-                <h3 className="text-lg md:text-xl font-bold text-foreground">
+                <h3 className="text-lg md:text-xl font-bold text-foreground mt-2">
                   {feature.title}
                 </h3>
 

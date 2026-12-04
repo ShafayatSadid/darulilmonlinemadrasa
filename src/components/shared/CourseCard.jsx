@@ -5,9 +5,9 @@ import { FaClock, FaBookOpen, FaArrowRight } from "react-icons/fa";
 
 export default function CourseCard({ course }) {
   return (
-    <Link href={`/courses/${course._id}`} className="block group">
-      <div className="flex flex-col h-full rounded-2xl overflow-hidden bg-surface border border-border transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
-
+    <Link href={`/courses/${course.slug || course._id}`} className="block group h-full">
+      <div className="flex flex-col h-full rounded-2xl overflow-hidden bg-surface border border-border transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:border-primary/50">
+        
         {/* Image / Placeholder */}
         <div className="relative aspect-video w-full bg-secondary/15 flex items-center justify-center overflow-hidden">
           {course.image ? (
@@ -25,7 +25,7 @@ export default function CourseCard({ course }) {
 
         {/* Content */}
         <div className="flex flex-col flex-1 p-5">
-          <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">
+          <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
             {course.name}
           </h3>
 
@@ -36,9 +36,9 @@ export default function CourseCard({ course }) {
             </div>
           )}
 
-          {course.description && (
+          {course.aboutCourse && (
             <p className="text-sm text-text-muted leading-relaxed line-clamp-2 mb-4">
-              {course.description}
+              {course.aboutCourse}
             </p>
           )}
 

@@ -6,6 +6,35 @@ import { motion } from "motion/react";
 import { FaArrowRight } from "react-icons/fa";
 import TeacherCard from "../shared/TeacherCard";
 
+
+// ডামি ডাটা (পরে API থেকে আসবে)
+const dummyTeachers = [
+  {
+    _id: "1",
+    name: "মুহাম্মাদ শাফায়াত হোসাইন",
+    designation: "প্রধান শিক্ষক",
+    subject: "আল-আজহার ইউনিভার্সিটি, মিশর",
+    experience: "৫+ বছরের অভিজ্ঞতা",
+    image: "/images/muslim.jpg", // ডেমো
+  },
+  {
+    _id: "2",
+    name: "মাওলানা আব্দুল্লাহ",
+    designation: "হিফজ শিক্ষক",
+    subject: "দারুল উলুম দেওবন্দ",
+    experience: "৮+ বছরের অভিজ্ঞতা",
+    image: "/images/muslim.jpg", // ডেমো
+  },
+  {
+    _id: "3",
+    name: "মুয়াল্লিমা আয়েশা",
+    designation: "মহিলা শিক্ষিকা",
+    subject: "হাফেজ মুয়াল্লিমা কোর্স",
+    experience: "৪+ বছরের অভিজ্ঞতা",
+    image: "/images/muslima.jpg", // ডেমো
+  },
+];
+
 const container = {
   hidden: { opacity: 0 },
   visible: {
@@ -23,7 +52,7 @@ const item = {
   },
 };
 
-export default function FeaturedTeachers({ teachers }) {
+export default function FeaturedTeachers({ teachers = dummyTeachers }) {
   if (!teachers || teachers.length === 0) return null;
 
   return (
@@ -71,7 +100,7 @@ export default function FeaturedTeachers({ teachers }) {
         >
           <Link
             href="/teachers"
-            className="inline-flex items-center gap-2 border-2 border-secondary text-secondary hover:bg-secondary hover:text-foreground font-semibold px-6 py-3 rounded-full transition-all duration-200"
+            className="inline-flex items-center gap-2 border-2 border-secondary text-secondary hover:bg-secondary hover:text-white font-semibold px-6 py-3 rounded-full transition-all duration-200"
           >
             সব শিক্ষক দেখুন
             <FaArrowRight className="w-4 h-4" />
