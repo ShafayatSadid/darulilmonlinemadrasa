@@ -16,6 +16,7 @@ import FeaturedBlogs from "@/components/home/FeaturedBlogs";
 import { getAllBlogs } from "@/lib/api/blogs";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import FeaturedTeachers from "@/components/home/FeaturedTeachers";
+import CTASection from "@/components/shared/CTASection";
 
 export default async function Home() {
   // const [courses, teachers, contents, results, blogs] = await Promise.all([
@@ -33,6 +34,7 @@ export default async function Home() {
       <FeaturedCourses/>
       <WhyChooseUs/>
       <FeaturedTeachers/>
+      <CTASection/>
     </main>
   );
 }
